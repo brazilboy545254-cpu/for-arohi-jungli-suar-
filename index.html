@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Arohi ❤️</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+  body{
+    min-height:100vh;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(-45deg,#ff4d6d,#ff758f,#ff8fa3,#ffc2d1);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    color:#fff;
+  }
+  @keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .card{
+    width:min(92vw,760px);
+    padding:34px 24px;
+    border-radius:28px;
+    background:rgba(255,255,255,.14);
+    box-shadow:0 18px 60px rgba(0,0,0,.22);
+    backdrop-filter:blur(14px);
+    text-align:center;
+    position:relative;
+    z-index:2;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:10px}
+  #typewriter{
+    min-height:120px;
+    line-height:1.8;
+    font-size:clamp(1rem,2.2vw,1.2rem);
+    opacity:.98;
+    margin:10px auto 18px;
+    max-width:620px;
+  }
+  .question{
+    font-size:clamp(1.4rem,4vw,2.2rem);
+    font-weight:800;
+    margin:12px 0 18px;
+  }
+  .buttons{
+    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+    margin:10px 0 8px;
+  }
+  button{
+    border:none;outline:none;cursor:pointer;
+    padding:14px 22px;border-radius:999px;
+    font-size:1rem;font-weight:700;
+    transition:.25s transform,.25s opacity,.25s box-shadow;
+  }
+  button:hover{transform:translateY(-2px) scale(1.03)}
+  .yes{background:#fff;color:#ff4d6d;box-shadow:0 10px 24px rgba(255,255,255,.18)}
+  .no{background:#1f1f1f;color:#fff;position:relative}
+  #result{margin-top:18px;font-size:1.2rem;font-weight:700;min-height:28px}
+  .sub{margin-top:10px;font-size:.95rem;opacity:.92}
+  .love{
+    margin-top:12px;
+    font-size:clamp(1.1rem,2.8vw,1.5rem);
+    font-weight:800;
+    color:#fff;
+  }
+  .heart{
+    position:fixed;top:100vh;pointer-events:none;user-select:none;
+    animation:floatUp linear forwards;
+    z-index:1;
+  }
+  @keyframes floatUp{
+    from{transform:translateY(0) scale(1);opacity:1}
+    to{transform:translateY(-120vh) scale(1.2);opacity:0}
+  }
+  #celebration{
+    position:fixed;inset:0;background:rgba(0,0,0,.55);
+    display:none;align-items:center;justify-content:center;
+    text-align:center;padding:24px;z-index:9;
+  }
+  #celebration .box{
+    max-width:680px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:28px;
+    padding:30px 22px;
+    box-shadow:0 20px 70px rgba(0,0,0,.35);
+    backdrop-filter:blur(12px);
+  }
+  #celebration h2{font-size:clamp(2rem,6vw,4rem);margin-bottom:10px}
+  #celebration p{font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.7}
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Dear Arohi jungli suar ❤️</h1>
+    <div id="typewriter"></div>
+
+    <div class="question">Will You Be My Wife? 💖</div>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn">Yes ❤️</button>
+      <button class="no" id="noBtn">No 😜</button>
+    </div>
+
+    <div id="result"></div>
+    <div class="sub">A sweet surprise website, made with heart.</div>
+    <div class="love">I Love You So Much, Arohi ❤️</div>
+  </div>
+
+  <div id="celebration">
+    <div class="box">
+      <h2>❤️ Thank You Arohi jungli suar ❤️</h2>
+      <p>
+        You made this moment beautiful.<br/>
+        I will always respect, support, and cherish you. ✨🌹
+      </p>
+    </div>
+  </div>
+
+<script>
+  const text =
+    "From the moment you came into my life, everything felt brighter. ✨ " +
+    "Your smile, your presence, and your vibe mean a lot to me. " +
+    "Today, I want to ask something special from my heart... ❤️";
+
+  const typeEl = document.getElementById("typewriter");
+  let i = 0;
+  (function typeWriter(){
+    if(i < text.length){
+      typeEl.innerHTML += text.charAt(i++);
+      setTimeout(typeWriter, 34);
+    }
+  })();
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseenter", moveNo);
+  noBtn.addEventListener("click", moveNo);
+
+  function moveNo(){
+    const pad = 20;
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - pad * 2) + pad;
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - pad * 2) + pad;
+    noBtn.style.position = "fixed";
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+  }
+
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    document.getElementById("result").textContent = "Yes ❤️ You made my day!";
+    document.getElementById("celebration").style.display = "flex";
+    burstHearts();
+  });
+
+  function spawnHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 26) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+    heart.style.opacity = 0.75 + Math.random() * 0.25;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 12000);
+  }
+  setInterval(spawnHeart, 260);
+
+  function burstHearts(){
+    for(let j=0;j<110;j++){
+      setTimeout(spawnHeart, j * 12);
+    }
+  }
+
+  document.getElementById("celebration").addEventListener("click", (e) => {
+    if(e.target.id === "celebration") e.currentTarget.style.display = "none";
+  });
+</script>
+</body>
+</html>
